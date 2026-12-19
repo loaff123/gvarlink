@@ -6,7 +6,11 @@ GVarLink is a small, experimental persistence companion to [gvar](https://gvar.r
 
 It is useful when two independent jobs share a calibration or background measurement, save results separately, and later need a contrast that retains the cross-covariance. It is **not** a new covariance engine, an authentication system, or a production-security certification.
 
-[Explore the static source-identity demo](https://gvarlink-source-identity.lyczz.chatgpt.site) · [CI runs](https://github.com/loaff123/gvarlink/actions)
+[Source identity demo on GitHub Pages](https://loaff123.github.io/gvarlink/) · [ChatGPT Site](https://gvarlink-source-identity.lyczz.chatgpt.site/) · [CI runs](https://github.com/loaff123/gvarlink/actions)
+
+[在线演示](https://loaff123.github.io/gvarlink/) · [备用站点](https://gvarlink-source-identity.lyczz.chatgpt.site/)
+
+切换两个文件中的误差来源，观察协方差和差值方差如何变化。
 
 The browser demo illustrates the declared-identity model; it does not run Python or validate uploaded files.
 
