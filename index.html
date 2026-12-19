@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="An interactive, synthetic illustration of GVarLink: preserve explicitly shared gvar uncertainty sources across separate files and processes. Experimental persistence companion.">
+  <meta name="theme-color" content="#102739">
+  <title>GVarLink · Source identity across files</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23102739'/%3E%3Cpath d='M9 9 23 16 9 23' stroke='%2355d7d0' stroke-width='3' fill='none'/%3E%3Ccircle cx='9' cy='9' r='3' fill='white'/%3E%3Ccircle cx='23' cy='16' r='3' fill='white'/%3E%3Ccircle cx='9' cy='23' r='3' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="model.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to demonstration</a>
+<header class="site-header">
+  <a class="wordmark" href="#main" aria-label="GVarLink home"><span class="mark" aria-hidden="true">g↔</span> GVarLink</a>
+  <div class="header-right"><span class="badge">Experimental · v0.1</span><a href="#boundaries">Scope &amp; limits</a><a class="source-link" href="https://github.com/loaff123/gvarlink" target="_blank" rel="noopener noreferrer">Source code</a></div>
+</header>
+<main id="main">
+  <section class="intro" aria-labelledby="title">
+    <p class="eyebrow">A persistence companion to gvar</p>
+    <h1 id="title">Separate files.<br><span>The same uncertainty?</span></h1>
+    <p class="lead">Equal numbers don’t establish a shared source. GVarLink carries an explicit source identity so separately saved results can reconnect in one fresh context.</p>
+  </section>
+  <section class="workbench" aria-labelledby="experiment-title">
+    <div class="experiment-head"><div><p class="eyebrow">01 / Try the distinction</p><h2 id="experiment-title">What do the writers share?</h2></div><span class="note-tag">Synthetic, affine example</span></div>
+    <fieldset class="choices">
+      <legend class="sr-only">Source identity</legend>
+      <label class="choice"><input type="radio" name="identity" value="shared" checked><span><strong>One shared source</strong><small>Same declared UUID and basis</small></span></label>
+      <label class="choice"><input type="radio" name="identity" value="independent"><span><strong>Independent, equal sources</strong><small>Different UUIDs; equal labels and values</small></span></label>
+    </fieldset>
+    <div class="experiment-grid">
+      <div class="observations">
+        <div class="observation"><span class="source-label">Writer A</span><div class="equation">a = 10 + 2<span id="a-symbol">z</span></div><p>Mean 10 <span>Variance 4</span></p></div>
+        <div class="observation"><span class="source-label">Writer B</span><div class="equation">b = 12 + 2<span id="b-symbol">z</span></div><p>Mean 12 <span>Variance 4</span></p></div>
+        <div class="source-note"><span class="source-line" aria-hidden="true"></span><p id="source-description">Both writers use the same standardized source z, with mean 0 and variance 1.</p></div>
+      </div>
+      <div class="result" aria-live="polite" aria-atomic="true">
+        <div class="result-top"><span>Contrast · b − a</span><span id="result-kind">Shared identity</span></div>
+        <div class="variance"><strong id="variance">0</strong><span>contrast<br>variance</span></div>
+        <div class="result-metrics"><div><span>Contrast mean</span><strong>2</strong></div><div><span>Covariance (a, b)</span><strong id="covariance">4</strong></div><div><span>Standard deviation</span><strong id="deviation">0</strong></div></div>
+        <p class="result-summary" id="result-summary">The shared contribution cancels exactly in this affine contrast.</p>
+      </div>
+    </div>
+    <div class="formula"><span>Var(b − a) = Var(b) + Var(a) − 2 Cov(a, b)</span><strong id="formula-result">4 + 4 − 2 × 4 = 0</strong></div>
+    <p class="demo-disclosure">Interactive illustration only. The browser evaluates this fixed example in JavaScript; it does not run Python, gvar, or the GVarLink parser.</p>
+    <noscript><p class="noscript">JavaScript is disabled. The shared example above has variance 0. With independent sources, covariance is 0 and contrast variance is 8.</p></noscript>
+  </section>
+  <section class="persistence" aria-labelledby="persistence-title">
+    <div class="section-heading"><p class="eyebrow">02 / Across a restart</p><h2 id="persistence-title">Two writers. One fresh context.</h2><p>Identity travels with the numeric artifacts. Relationships are reconstructed when the files are loaded together.</p></div>
+    <div class="tabs" role="tablist" aria-label="Persistence explanation">
+      <button id="tab-flow" role="tab" aria-selected="true" aria-controls="panel-flow" tabindex="0">Process flow</button>
+      <button id="tab-metadata" role="tab" aria-selected="false" aria-controls="panel-metadata" tabindex="-1">Stored metadata</button>
+    </div>
+    <div id="panel-flow" role="tabpanel" aria-labelledby="tab-flow" tabindex="0">
+      <div class="flow">
+        <div class="flow-column"><span class="flow-heading">Independent processes</span><div class="flow-node writer"><span class="node-icon" aria-hidden="true">A</span><div><strong>Writer A</strong><small>10 + 2z<span class="symbol-sub-a"></span></small></div></div><div class="flow-node writer"><span class="node-icon" aria-hidden="true">B</span><div><strong>Writer B</strong><small>12 + 2z<span class="symbol-sub-b"></span></small></div></div></div>
+        <div class="flow-connect" aria-hidden="true">→</div>
+        <div class="flow-column"><span class="flow-heading">Numeric-only files</span><div class="flow-node artifact"><div><strong>branch-a.gvl</strong><small>Source <span id="uuid-a">UUID A</span> · loading +2</small></div></div><div class="flow-node artifact"><div><strong>branch-b.gvl</strong><small>Source <span id="uuid-b">UUID A</span> · loading +2</small></div></div></div>
+        <div class="flow-connect" aria-hidden="true">→</div>
+        <div class="flow-column"><span class="flow-heading">Fresh process</span><div class="context-node"><span class="context-symbol" aria-hidden="true">{ }</span><strong>load_many([a, b])</strong><p>One shared Context</p><span id="context-sources">1 declared source</span><span class="context-result">Var(b − a) = <b id="flow-variance">0</b></span></div></div>
+      </div>
+      <p class="panel-note">“UUID A” and “UUID B” are symbolic identifiers here. A real source uses a canonical UUID and a checked basis definition. Separate contexts do not reconnect automatically.</p>
+    </div>
+    <div id="panel-metadata" role="tabpanel" aria-labelledby="tab-metadata" tabindex="0" hidden>
+      <div class="metadata-grid"><div><h3>Source declaration</h3><dl><div><dt>Identity</dt><dd id="metadata-identity">Same UUID across both files</dd></div><div><dt>Basis definition</dt><dd>Revision, description, shape, coordinate order, model</dd></div><div><dt>Display label</dt><dd>Descriptive only; never an identity key</dd></div></dl></div><div><h3>Numeric artifact</h3><dl><div><dt>Values</dt><dd>Means and sparse derivative loadings</dd></div><div><dt>Metadata</dt><dd>Output shape, unit string, interpretation</dd></div><div><dt>Integrity</dt><dd>Fixed numeric buffers + SHA-256 checks</dd></div></dl></div></div>
+      <p class="panel-note">Matching UUIDs with conflicting basis definitions fail closed. Different UUIDs declare uncorrelated blocks, even when labels and numeric values match.</p>
+    </div>
+  </section>
+  <section class="boundaries" id="boundaries" aria-labelledby="boundaries-title">
+    <div class="section-heading"><p class="eyebrow">03 / Know the boundary</p><h2 id="boundaries-title">A narrow bridge, with explicit limits.</h2><p>gvar performs the uncertainty arithmetic. GVarLink adds declared identity, bounded file admission, and shared-context reconstruction.</p></div>
+    <div class="boundary-grid"><article><span class="card-number">01</span><h3>Identity is a declaration</h3><p>Reusing a UUID asserts the same physical source. Software cannot verify that scientific decision. Hashes check integrity, not a producer’s authenticity.</p></article><article><span class="card-number">02</span><h3>Local derivatives, not exact nonlinear moments</h3><p>The default interpretation is “linearized.” “Affine” is a caller assertion. Units are descriptive strings; axes, masks, and coverage need application metadata.</p></article><article><span class="card-number">03</span><h3>Admission limits aren’t memory limits</h3><p>Finite inputs can overflow later calculations. Dense covariance operations and Python/gvar process memory need separate resource controls.</p></article></div>
+    <details class="format-details"><summary>File format and default admission ceilings <span aria-hidden="true">+</span></summary><div class="details-content"><p>A .gvl artifact is one uncompressed regular file: a fixed header, canonical ASCII JSON, and four fixed little-endian numeric buffers. No pickle, recipe execution, external references, or archive extraction.</p><dl class="limits"><div><dt>Wire bytes</dt><dd>64 MiB</dd></div><div><dt>Header</dt><dd>1 MiB</dd></div><div><dt>Output rows</dt><dd>100,000</dd></div><div><dt>Latent coordinates</dt><dd>200,000</dd></div><div><dt>Nonzeros</dt><dd>2,000,000</dd></div><div><dt>Source blocks</dt><dd>1,024</dd></div></dl><p>Rank ≤ 8; JSON depth ≤ 16. Limits can be lowered. Multi-file loading applies aggregate admission budgets; successful context restores consume cumulative budgets.</p></div></details>
+    <p class="scope-note">Experimental software. This is not a new covariance engine, an authentication system, or a production-security certification. Existing joint serialization may already be sufficient when results are available together.</p>
+  </section>
+</main>
+<footer><div><strong>GVarLink</strong><span>Experimental persistence companion · GPL-3.0-or-later</span></div><p>Original synthetic example. No uploads, accounts, analytics, or remote data requests in this demo. <a href="https://github.com/loaff123/gvarlink" target="_blank" rel="noopener noreferrer">Read the source &amp; documentation</a>.</p></footer>
+</body>
+</html>
